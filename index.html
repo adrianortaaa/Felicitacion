@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños! 🎁</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="screen1" class="screen active">
+            <h1>¡Feliz Cumpleaños! ❤️</h1>
+            <p>Hoy es 28 de junio, un día súper especial. Como sé que te encantan las sorpresas y estoy intentando ser programador, te he preparado algo diferente para descubrir tu regalo.</p>
+            <p>¿Estás lista?</p>
+            <button onclick="changeScreen(1, 2)">¡Empezar! ❤️</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <div id="progress-indicator">Pregunta 1 de 11</div>
+            
+            <h2>Demuestra que me conoces... 😏</h2>
+            <p>Responde correctamente para ir desbloqueando pistas sobre tu regalo:</p>
+            
+            <h3 id="question-text" class="pregunta">Cargando pregunta...</h3>
+            
+            <input type="text" id="answer-input" placeholder="Escribe tu respuesta aquí...">
+            
+            <button onclick="validateAnswer()">Comprobar ✅</button>
+            <p id="error-msg">❌ ¡Nop! Piensa un poquito más o escríbelo de otra forma... 😉</p>
+
+            <div id="clues-container" style="display: none;">
+                <h4>Pistas obtenidas:</h4>
+                <ul id="clues-list">
+                </ul>
+            </div>
+        </div>
+
+        <div id="screen4" class="screen">
+            <h2>¡Último paso! 🤫</h2>
+            <p>Arrastra el dedo por el recuadro gris para limpiar el rasca y descubrir tu regalo...</p>
+    
+            <div class="canvas-wrapper">
+                <div class="canvas-background">
+                    <span class="emoji-beach">🏖️</span>
+                    <h3>¡NOS VAMOS A NERJA!</h3>
+                </div>
+                <canvas id="scratch-canvas" width="300" height="200"></canvas>
+            </div>
+    
+            <button id="btn-finalizar" style="display: none; margin-top: 20px;" onclick="changeScreen(4, 3); lanzarConfetiFinal();">¡Ver todos los detalles! 🚙</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <h1>¡SORPRESA! 🥳</h1>
+            <p>¡Parece ser que me algo me conoces, no se por qué será! Y tu regalo por ser la mejor gordi del mundo es nuestro primer viajecito juntos.</p>
+            
+            <div class="destacado">¡Un finde en Nerja juntos! 🏖️</div>
+            
+            <p>Prepara la maleta, los bikinis y las ganas de ir, porque nos vamos juntos a Nerja a celebrar tu cumple como te mereces.</p>
+            
+            <div class="grid-planes">
+                <div class="card info-card">
+                    <h4>🌊 El Plan</h4>
+                    <p>Playitas de agua cristalina, cala de Maro, ver el atardecer en el Balcón de Europa, el Caminito del Rey, las cuevas de Nerja y mucho más .... </p>
+                </div>
+                <div class="card info-card">
+                    <h4>📅 ¿Cuándo?</h4>
+                    <p>Del martes 30 de junio al jueves 2 de julio. ¡Prepara la maleta que nos vamos pasado mañanaaa!</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin: 30px 0 15px 0; font-size: 1.2rem;">¿Qué vamos a ver? 📸</h3>
+            <div class="grid-galeria">
+                
+                <div class="card-foto">
+                    <div class="img-container">
+                        <img src="Fotos/balcon_europa.jpg" alt="Balcón de Europa">
+                    </div>
+                    <div class="foto-info">
+                        <h5>Balcón de Europa</h5>
+                        <p>Vistas espectaculares para hacernos fotitos</p>
+                    </div>
+                </div>
+
+                <div class="card-foto">
+                    <div class="img-container">
+                        <img src="Fotos/acantilado_maro.jpg" alt="Calas de Maro">
+                    </div>
+                    <div class="foto-info">
+                        <h5>Acantilados de Maro</h5>
+                        <p>Aguas cristalinas y paisajes preciosos</p>
+                    </div>
+                </div>
+
+                <div class="card-foto">
+                    <div class="img-container">
+                        <img src="Fotos/playa_caleta.jpg" alt="Playas de Nerja">
+                    </div>
+                    <div class="foto-info">
+                        <h5>Playa de la Caleta</h5>
+                        <p>Para tumbarnos al sol y ponernos negros</p>
+                    </div>
+                </div>
+
+                <div class="card-foto">
+                    <div class="img-container">
+                        <img src="Fotos/foto_salon.jpg" alt="Salón del alojamiento">
+                    </div>
+                    <div class="foto-info">
+                        <h5>El Alojamiento (Salón)</h5>
+                        <p>Nuestro rinconcito para estos días</p>
+                    </div>
+                </div>
+
+                <div class="card-foto">
+                    <div class="img-container">
+                        <img src="Fotos/foto_cama.jpg" alt="Cama del alojamiento">
+                    </div>
+                    <div class="foto-info">
+                        <h5>La Habitación</h5>
+                        <p>Para descansar bien juntos</p>
+                    </div>
+                </div>
+
+                <div class="card-foto">
+                    <div class="img-container">
+                        <img src="Fotos/foto_terraza.jpg" alt="Terraza del alojamiento">
+                    </div>
+                    <div class="foto-info">
+                        <h5>La Terraza</h5>
+                        <p>Para tomar algo tranquilos al fresquito</p>
+                    </div>
+                </div>
+
+                <div class="card-foto">
+                    <div class="img-container">
+                        <img src="Fotos/foto_piscina.jpg" alt="Piscina del alojamiento">
+                    </div>
+                    <div class="foto-info">
+                        <h5>La Piscina</h5>
+                        <p>¡Por si queremos un chapuzón rápido!</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
